@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Unique Angel Impressions LLC</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Unique Angel Impressions LLC</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="food.html">Food Plates</a>
+        <a href="appointment.html">Hair Appointments</a>
+        <a href="marketing.html">Marketing Services</a>
+        <a href="shop.html">Shop</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="card">
+
+    <h2>Checkout & Payment</h2>
+
+    <p class="intro-text">
+        Review your order total and complete payment securely.
+    </p>
+
+    <div class="cart-summary">
+
+        <h3>Order Summary</h3>
+
+        <div id="checkout-items"></div>
+
+        <hr>
+
+        <p class="total-price">
+            Total Amount Due:
+            <strong>$<span id="checkout-total">0</span></strong>
+        </p>
+
+    </div>
+
+    <form>
+
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" placeholder="Enter full name">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter email address">
+
+        <label for="cardname">Name on Card</label>
+        <input type="text" id="cardname" placeholder="Enter name on card">
+
+        <label for="cardnumber">Card Number</label>
+        <input type="text" id="cardnumber" placeholder="XXXX XXXX XXXX XXXX">
+
+        <label for="exp">Expiration Date</label>
+        <input type="month" id="exp">
+
+        <label for="cvv">CVV</label>
+        <input type="password" id="cvv" placeholder="123">
+
+        <label for="payment">Payment Method</label>
+        <select id="payment">
+            <option>Debit Card</option>
+            <option>Credit Card</option>
+            <option>Cash App</option>
+            <option>PayPal</option>
+        </select>
+
+        <a class="btn full" href="index.html">
+            Submit Payment
+        </a>
+
+    </form>
+
+</section>
+
+</main>
+
+<footer>
+    <p>Contact | About | Social Media</p>
+</footer>
+
+<script>
+
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const total = localStorage.getItem("total") || 0;
+
+const checkoutItems = document.getElementById("checkout-items");
+
+cart.forEach(item => {
+
+    const p = document.createElement("p");
+
+    p.textContent = item.name + " - $" + item.price;
+
+    checkoutItems.appendChild(p);
+
+});
+
+document.getElementById("checkout-total").textContent = total;
+
+</script>
+
+</body>
+</html>

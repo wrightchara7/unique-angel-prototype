@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Products - Unique Angel Impressions LLC</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Unique Angel Impressions LLC</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="food.html">Food Plates</a>
+        <a href="appointment.html">Hair Appointments</a>
+        <a href="marketing.html">Marketing Services</a>
+        <a href="shop.html">Shop</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <h2>Shop Products</h2>
+
+    <p>
+        Click an item to add it to your shopping cart.
+    </p>
+
+    <div class="button-group">
+        <button class="btn" onclick="addToCart('Pink Hoodie', 45)">
+            Pink Hoodie - $45
+        </button>
+
+        <button class="btn" onclick="addToCart('Graphic T-Shirt', 25)">
+            Graphic T-Shirt - $25
+        </button>
+
+        <button class="btn" onclick="addToCart('Custom Mug', 15)">
+            Custom Mug - $15
+        </button>
+
+        <button class="btn" onclick="addToCart('Accessory Bundle', 30)">
+            Accessory Bundle - $30
+        </button>
+    </div>
+
+    <section class="cart">
+
+        <h3>Shopping Cart</h3>
+
+        <ul id="cart-items"></ul>
+
+        <p>
+            <strong>Total:</strong>
+            $<span id="total">0</span>
+        </p>
+
+        <a class="btn" href="checkout.html">
+            Go to Checkout
+        </a>
+
+    </section>
+
+</section>
+
+</main>
+
+<footer>
+    <p>Contact | About | Social Media</p>
+</footer>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(item, price) {
+
+    cart.push({
+        name: item,
+        price: price
+    });
+
+    total += price;
+
+    const cartItems = document.getElementById("cart-items");
+
+    const li = document.createElement("li");
+
+    li.textContent = item + " - $" + price;
+
+    cartItems.appendChild(li);
+
+    document.getElementById("total").textContent = total;
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    localStorage.setItem("total", total);
+}
+
+</script>
+
+</body>
+</html>
